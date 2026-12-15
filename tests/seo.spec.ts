@@ -109,6 +109,13 @@ test.describe("search engines", () => {
     }
   });
 
+  test("the page is sent with its security headers", async ({ request }) => {
+    const headers = (await request.get("/")).headers();
+    expect(headers["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  });
+
   test("unknown addresses answer 404 and stay out of the index", async ({ request }) => {
     const missing = await request.get("/nope");
     expect(missing.status()).toBe(404);

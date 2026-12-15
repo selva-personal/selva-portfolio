@@ -82,6 +82,27 @@ test("the menu keeps focus, closes with Escape and hands focus back", async ({
   await expect(open).toBeFocused();
 });
 
+test("the menu and contact buttons work before any script has loaded", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 800, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  test.skip(
+    !(await page.evaluate(() => "commandForElement" in HTMLButtonElement.prototype)),
+    "This browser version can't open dialogs from HTML",
+  );
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Contact me" }).click();
+  await expect(page.locator("#contact-dialog")).toBeVisible();
+  await context.close();
+});
+
 test("the skills and projects lists open and close", async ({ page }) => {
   await page.goto("/");
   for (const [name, hidden] of [

@@ -2,6 +2,7 @@
 
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { opensDialog } from "@/lib/opens-dialog";
 import { profile } from "@/data/resume";
 import { Logo } from "./Logo";
 
@@ -70,6 +71,7 @@ export function SiteHeader() {
 
           <button
             type="button"
+            {...opensDialog("menu")}
             onClick={() => menuRef.current?.showModal()}
             aria-haspopup="dialog"
             aria-label="Open menu"

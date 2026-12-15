@@ -20,6 +20,7 @@ export function ContactDialog() {
   return (
     <dialog
       ref={ref}
+      id="contact-dialog"
       aria-labelledby="dialog-contact-title"
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
