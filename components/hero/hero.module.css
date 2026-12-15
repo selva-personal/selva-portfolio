@@ -1,0 +1,449 @@
+.hero {
+  /* Portrait width. The hero's height follows it, as in the reference. */
+  --stage: min(80vw, 24rem);
+  --px: 0;
+  --py: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: 4.5rem;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.75rem;
+}
+
+.words > * {
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+.words > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.words > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.words > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.words > :nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+.first,
+.last {
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.first {
+  background-image: linear-gradient(180deg, #fff 30%, #c9d4ff);
+}
+
+.last {
+  background-image: linear-gradient(
+    90deg,
+    #3f86ff,
+    #5a5cff 38%,
+    #8a3bff 70%,
+    #d03bff
+  );
+  /* Room for the last letter's curve, which the clip would cut. */
+  padding-right: 0.05em;
+}
+
+/* ---------- Portrait and everything that orbits it ---------- */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: var(--stage);
+  aspect-ratio: 410 / 444;
+  left: 4%;
+  margin: 1.5rem auto 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--px) * var(--depth, 0) * -1px)
+    calc(var(--py) * var(--depth, 0) * -0.6px);
+}
+
+.layer[data-depth="far"] {
+  --depth: 6;
+}
+
+.layer[data-depth="mid"] {
+  --depth: 11;
+}
+
+.layer[data-depth="body"] {
+  --depth: 4;
+}
+
+.layer[data-depth="near"] {
+  --depth: 16;
+}
+
+.layer[data-depth="front"] {
+  --depth: 26;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.glow {
+  inset: -30% -62% -8%;
+  background:
+    radial-gradient(
+      13% 13% at 28.5% 77.5%,
+      #fbf7ff,
+      #c9b4ffd9 18%,
+      #8560ff99 42%,
+      #5a35ff4d 70%,
+      transparent
+    ),
+    radial-gradient(
+      27% 24% at 28.5% 77%,
+      #4a2bffb3,
+      #3a1fe066 45%,
+      transparent
+    ),
+    radial-gradient(30% 34% at 35% 58%, #6a14e880, transparent),
+    radial-gradient(
+      30% 38% at 63% 46%,
+      #2430ff99,
+      #1d1fc44d 55%,
+      transparent
+    ),
+    radial-gradient(48% 48% at 47% 54%, #230b8f99, transparent);
+}
+
+/* Wider than the frame: the raised elbow reaches past its left edge. */
+.portrait {
+  position: absolute;
+  left: -12%;
+  bottom: 0;
+  width: 111.3%;
+  max-width: none;
+  height: auto;
+  animation: arrive 1s var(--ease-out) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 4%;
+    scale: 1.03;
+  }
+}
+
+/* One point of light that keeps circling: behind the portrait, then in front. */
+.comet {
+  fill: none;
+  stroke: #ece6ff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 60;
+  opacity: 0.9;
+}
+
+.cometFront {
+  animation: comet-front 9s linear infinite;
+}
+
+.cometBack {
+  stroke-width: 1.6;
+  opacity: 0.6;
+  animation: comet-back 9s linear infinite;
+}
+
+@keyframes comet-front {
+  0% {
+    stroke-dasharray: 0 60;
+    stroke-dashoffset: 0;
+  }
+  6% {
+    stroke-dasharray: 5 60;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 5 60;
+    stroke-dashoffset: -45;
+  }
+  56%,
+  100% {
+    stroke-dasharray: 0 60;
+    stroke-dashoffset: -50;
+  }
+}
+
+@keyframes comet-back {
+  0%,
+  50% {
+    stroke-dasharray: 0 60;
+    stroke-dashoffset: 0;
+  }
+  56% {
+    stroke-dasharray: 4 60;
+    stroke-dashoffset: 0;
+  }
+  94% {
+    stroke-dasharray: 4 60;
+    stroke-dashoffset: -46;
+  }
+  100% {
+    stroke-dasharray: 0 60;
+    stroke-dashoffset: -50;
+  }
+}
+
+.gemA,
+.gemB,
+.gemC {
+  position: absolute;
+  height: auto;
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.gemA {
+  left: 2%;
+  top: 0;
+  width: 8.5%;
+  filter: brightness(0.82);
+}
+
+.gemB {
+  left: 114%;
+  top: 28%;
+  width: 13%;
+  filter: brightness(0.72) blur(0.6px);
+  animation-duration: 9s;
+  animation-delay: -4s;
+}
+
+.gemC {
+  left: -20%;
+  top: 48%;
+  width: 4.5%;
+  filter: brightness(0.7);
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+@keyframes float {
+  from {
+    translate: 0 -8%;
+    rotate: -7deg;
+  }
+  to {
+    translate: 0 14%;
+    rotate: 9deg;
+  }
+}
+
+.stats {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: -3.5rem auto 1rem;
+  padding: 1.125rem 1.25rem;
+  max-width: 28rem;
+  box-shadow: 0 1rem 3rem -1rem #03020f;
+}
+
+/* ---------- Light around the edges ---------- */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 88%, var(--bg));
+}
+
+.cornerLeft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(2.5rem, 9.5vw - 1.5rem, 11rem);
+  filter: drop-shadow(0 0 1.25rem #6a14f0aa);
+}
+
+.cornerRight {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(5rem, 12vw, 16rem);
+}
+
+.dots {
+  display: none;
+  position: absolute;
+  width: 6.5rem;
+  height: 7.5rem;
+  background: radial-gradient(circle, #6a6bff 1px, transparent 1.6px) 0 0 /
+    1rem 1rem;
+  opacity: 0.45;
+  mask: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
+}
+
+.dotsLeft {
+  left: 1.5rem;
+  top: 48%;
+}
+
+.dotsRight {
+  right: 1rem;
+  top: 50%;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #b89bff;
+  box-shadow: 0 0 0.375rem #8d5bff;
+}
+
+/* A ring of light that trails the pointer. */
+.halo {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .halo {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: -1.75rem;
+    border: 2px solid #8a3bff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 1.25rem #7a3bff99,
+      inset 0 0 0.875rem #7a3bff66;
+    translate: var(--x, 0) var(--y, 0);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.3s,
+      scale 0.3s var(--ease-out),
+      border-color 0.3s;
+  }
+
+  .hero[data-lit="true"] .halo {
+    opacity: 1;
+  }
+
+  .hero[data-hot="true"] .halo {
+    scale: 1.35;
+    border-color: #d95cff;
+  }
+}
+
+/* ---------- Side by side ---------- */
+
+@media (width >= 48rem) {
+  .hero {
+    --stage: 42vw;
+  }
+
+  .copy {
+    display: flex;
+    align-items: center;
+    min-height: max(
+      28rem,
+      calc(var(--stage) * 1.083 + 1.25rem - 4.5rem)
+    );
+    padding-block: 1.25rem 2rem;
+  }
+
+  .words {
+    max-width: min(48%, 36rem);
+  }
+
+  .stage {
+    position: absolute;
+    left: 70%;
+    bottom: 0;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .stats {
+    position: absolute;
+    right: clamp(1.25rem, 3vw, 3.25rem);
+    bottom: 1.5rem;
+    margin: 0;
+    gap: 1.5rem;
+    max-width: none;
+    width: max-content;
+  }
+
+  .stats > div {
+    max-width: 5.25rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero {
+    --stage: 36vw;
+  }
+
+  .dots {
+    display: block;
+  }
+}
+
+@media (width >= 80rem) {
+  .hero {
+    --stage: min(34vw, 31.5rem);
+  }
+}
+
+@media (64rem <= width < 80rem) {
+  .stage {
+    left: 72%;
+  }
+
+  .gemC {
+    display: none;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .stage {
+    left: 75.5%;
+    bottom: 4.5rem;
+  }
+
+  .stats {
+    bottom: 1rem;
+  }
+
+  .gemC {
+    display: none;
+  }
+}

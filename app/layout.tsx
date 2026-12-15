@@ -1,33 +1,52 @@
-import type { Metadata } from "next";
-import { Outfit, Syne } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { profile } from "@/data/resume";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-body",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
-const syne = Syne({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
+const title = `${profile.name}, ${profile.titles[0]} in ${profile.location}`;
+// Search results cut a description off at about 160 characters.
+const description = `${profile.name} is a ${profile.titles[0]} in ${profile.location}, with ${profile.experience} of experience in React.js, Next.js, TypeScript, Java and Spring Boot.`;
 
 export const metadata: Metadata = {
-  title: "Selvakumar — Senior Full Stack Developer",
-  description:
-    "Interactive 3D portfolio of Selvakumar S, Senior Full Stack Developer in Chennai, India. Enterprise web applications with React, Next.js, TypeScript, Java, and Spring Boot.",
+  metadataBase: siteUrl,
+  applicationName: `${profile.name}, portfolio`,
+  title: { default: title, template: `%s | ${profile.name}` },
+  description,
+  authors: [{ name: profile.name, url: profile.linkedin }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    title,
+    description,
+    url: "/",
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
+
+export const viewport: Viewport = { themeColor: "#03020f" };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${outfit.variable} ${syne.variable} antialiased`}>
-        {children}
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

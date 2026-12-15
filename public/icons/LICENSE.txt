@@ -1,0 +1,2 @@
+Skill icons from Devicon (https://devicon.dev), MIT License, Copyright (c) 2015 konpa.
+The AWS wordmark is recoloured white for dark backgrounds. Logos belong to their owners.
