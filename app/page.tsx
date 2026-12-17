@@ -2,10 +2,11 @@ import { About } from "@/components/About";
 import { ContactDialog } from "@/components/ContactDialog";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/hero/Hero";
-import { Projects } from "@/components/Projects";
+import { Projects } from "@/components/projects/Projects";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Skills } from "@/components/Skills";
+import { FloatingWhatsApp } from "@/components/whatsapp";
 import { structuredData } from "@/lib/structured-data";
 
 export default function Page() {
@@ -28,6 +29,7 @@ export default function Page() {
         <Experience />
       </main>
       <SiteFooter />
+      <FloatingWhatsApp />
       <ContactDialog />
       <script
         type="application/ld+json"

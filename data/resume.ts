@@ -2,6 +2,7 @@
  * The resume, as data. It follows public/resume/Selvakumar-S-Resume.pdf; when
  * that changes, change this too. Don't add numbers, clients or stacks the PDF
  * doesn't list. The README names the few sentences written outside this file.
+ * Projects are in projects.ts.
  */
 
 export const profile = {
@@ -10,6 +11,12 @@ export const profile = {
   location: "Chennai, India",
   experience: "6+ years",
   email: "selvakumarbcask72000@gmail.com",
+  whatsapp: {
+    display: "+91 8248941687",
+    href: "https://wa.me/918248941687",
+    message:
+      "Hi Selvakumar, I visited your portfolio and would like to discuss a project opportunity.",
+  },
   linkedin: "https://linkedin.com/in/selvakumar-dev",
   github: "https://github.com/selva-personal",
   resumePath: "/resume/Selvakumar-S-Resume.pdf",
@@ -102,7 +109,8 @@ export const roles = [
   {
     id: "encipher",
     company: "ENCIPHER HEALTH Inc.",
-    title: "Frontend Developer",
+    // The PDF still says "Frontend Developer".
+    title: "Software Engineer",
     location: "India",
     period: "Mar 2024 – Apr 2025",
     points: [
@@ -126,104 +134,6 @@ export const roles = [
     ],
   },
 ] as const;
-
-/**
- * `summary` and `tags` condense `description`, which is the resume's wording.
- * The resume doesn't list a stack per project, so neither do the tags: add one
- * only when the PDF does. The first four are the featured cards.
- */
-export const projects = [
-  {
-    id: "beetloop",
-    name: "Beetloop",
-    kind: "Enterprise procurement platform",
-    current: true,
-    summary:
-      "Procurement workflows for onboarding, RFQ, inventory and project management.",
-    tags: ["React", "APIs", "Testing"],
-    description:
-      "Developing enterprise workflows across onboarding, RFQ, inventory, product and services, and project management. Working on React interfaces, backend API integration, module testing, and deployment support.",
-  },
-  {
-    id: "mirador",
-    name: "Mirador AI",
-    kind: "Video analytics platform",
-    current: false,
-    summary:
-      "Web interfaces and dashboards for AI-powered video analytics.",
-    tags: ["Video analytics", "Dashboards"],
-    description:
-      "Contributed to web application interfaces for AI-powered video analytics, including dashboard components and integration with application services.",
-  },
-  {
-    id: "twilio",
-    name: "Twilio AI",
-    kind: "Voice calling platform",
-    current: false,
-    summary:
-      "Interfaces and integration workflows for AI-based voice calling.",
-    tags: ["Voice AI", "Integrations"],
-    description:
-      "Contributed to application interfaces and integration workflows for an AI-based voice calling solution.",
-  },
-  {
-    id: "traqops",
-    name: "TraqOps",
-    kind: "CMRL / BMRL",
-    current: false,
-    summary:
-      "Operational monitoring and management interfaces for CMRL and BMRL.",
-    tags: ["Monitoring", "Operations"],
-    description:
-      "Worked on application features and user interfaces for operational monitoring and management workflows.",
-  },
-  {
-    id: "plato",
-    name: "PLATO",
-    kind: "Enterprise application",
-    current: false,
-    summary:
-      "Reusable components and backend integration for an enterprise application.",
-    tags: ["Components", "Integrations"],
-    description:
-      "Contributed to frontend application development, reusable components, and integration of backend services.",
-  },
-  {
-    id: "toss",
-    name: "TOSS",
-    kind: "Croma",
-    current: false,
-    summary:
-      "Business application interfaces and enterprise workflows for Croma.",
-    tags: ["Frontend", "Workflows"],
-    description:
-      "Worked on business application interfaces and frontend functionality for enterprise workflows.",
-  },
-  {
-    id: "cogent",
-    name: "Cogent AI",
-    kind: null,
-    current: false,
-    summary:
-      "Web development and feature integration for an AI-focused solution.",
-    tags: ["AI", "Integrations"],
-    description:
-      "Contributed to web application development and integration of application features for an AI-focused solution.",
-  },
-  {
-    id: "healthcare",
-    name: "Healthcare applications",
-    kind: null,
-    current: false,
-    summary:
-      "Interfaces, dashboards, forms and API-integrated features across projects.",
-    tags: ["Dashboards", "Forms", "APIs"],
-    description:
-      "Developed and maintained healthcare-related web application interfaces, dashboards, forms, and API-integrated features across multiple projects.",
-  },
-] as const;
-
-export type ProjectId = (typeof projects)[number]["id"];
 
 export const contributions = [
   "Developed reusable and maintainable frontend components for enterprise applications.",

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { awards, education, profile, projects, roles } from "../data/resume";
+import { projects } from "../data/projects";
+import { awards, education, profile, roles } from "../data/resume";
 import { siteUrl } from "../lib/site";
 
 const home = siteUrl.href;

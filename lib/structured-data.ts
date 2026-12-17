@@ -1,9 +1,9 @@
 import portrait from "@/assets/portrait.webp";
+import { projects, type Project } from "@/data/projects";
 import {
   awards,
   education,
   profile,
-  projects,
   roles,
   skillGroups,
 } from "@/data/resume";
@@ -13,7 +13,7 @@ const home = absolute("/");
 const person = `${home}#person`;
 const site = `${home}#website`;
 
-/** Schema.org description of the page, taken from the resume and nothing else. */
+/** Schema.org description of the page, built from the files in data/. */
 export const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -59,13 +59,15 @@ export const structuredData = {
       "@id": `${home}#projects`,
       name: "Selected projects",
       numberOfItems: projects.length,
-      itemListElement: projects.map((project, i) => ({
+      itemListElement: projects.map((project: Project, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
           "@type": "CreativeWork",
           name: project.name,
           description: project.description,
+          keywords: project.tech.join(", "),
+          ...(project.links && { url: project.links[0].href }),
           contributor: { "@id": person },
         },
       })),

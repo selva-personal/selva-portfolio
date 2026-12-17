@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { profile } from "@/data/resume";
 import { onOpenContact } from "./contact-event";
 import { SocialLinks } from "./SocialLinks";
+import { WhatsAppLink } from "./whatsapp";
 
 const OTHER = "Something else";
 const topics = [...profile.openTo.map((role) => `${role} role`), OTHER];
@@ -36,9 +37,13 @@ export function ContactDialog() {
             Say hello
           </h2>
           <p className="mt-3 text-[#cfd0ea]">
-            Write a message, or reach me directly at this address.
+            Write a message, or reach me directly by email or on WhatsApp.
           </p>
           <EmailAddress />
+          <div className="mt-6">
+            <p className="font-medium">{profile.whatsapp.display}</p>
+            <WhatsAppLink className="mt-3">Chat on WhatsApp</WhatsAppLink>
+          </div>
           <SocialLinks className="mt-6" />
           <a
             href={profile.resumePath}

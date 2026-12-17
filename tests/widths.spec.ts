@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 // Sets its own viewport sizes, so playwright.config.ts runs it in one project.
 for (const [width, height] of [
   [320, 640],
+  [360, 640],
   [360, 740],
+  [375, 553],
   [390, 844],
   [600, 960],
   [768, 1024],
@@ -42,6 +44,15 @@ for (const [width, height] of [
     // Opening the lists scrolled the page.
     await page.evaluate(() => scrollTo(0, 0));
     const home = page.locator("#home");
+    const chat = (await page.locator("aside a").boundingBox())!;
+    for (const button of await home.locator(".button-solid, .button-line").all()) {
+      const box = (await button.boundingBox())!;
+      expect(
+        box.x + box.width <= chat.x ||
+          box.y + box.height <= chat.y ||
+          box.y >= chat.y + chat.height,
+      ).toBe(true);
+    }
     const stats = (await home.locator("dl").boundingBox())!;
     const about = (await page.locator("#about").boundingBox())!;
     expect(stats.y + stats.height).toBeLessThanOrEqual(about.y);
@@ -56,6 +67,18 @@ for (const [width, height] of [
     } else {
       expect(words.y + words.height).toBeLessThanOrEqual(face.y);
     }
+
+    // At the very end, the WhatsApp button and the 197 x 64 px badge Netlify puts
+    // in the corner must leave the footer's links alone.
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    const button = (await page.locator("aside a").boundingBox())!;
+    expect(button.y + button.height).toBeLessThanOrEqual(height - 64);
+    for (const link of await page.locator("footer a").all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(height - 64);
+      expect(box.x + box.width).toBeLessThanOrEqual(button.x);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
 
     if (width >= 1024) {
       for (const name of ["View my projects", "Download CV"]) {

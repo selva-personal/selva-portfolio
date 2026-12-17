@@ -4,11 +4,11 @@ import {
   contributions,
   education,
   profile,
-  projects,
   roles,
   skillGroups,
   topSkills,
 } from "../data/resume";
+import { featured, projects } from "../data/projects";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -37,7 +37,7 @@ test("the statistics are counted from the resume", async ({ page }) => {
   await expect(stats.locator("dd").nth(2)).toHaveText(String(awards.length));
 });
 
-test("shows every skill, project, role, award and contribution", async ({
+test("shows every skill, role, award and contribution", async ({
   page,
 }) => {
   const every: string[] = skillGroups.flatMap((g) => [...g.items]);
@@ -50,15 +50,6 @@ test("shows every skill, project, role, award and contribution", async ({
   // The short card labels must still be skills the resume lists.
   for (const { name } of topSkills) {
     expect(every.some((item) => item.startsWith(name)), name).toBe(true);
-  }
-
-  const cards = page.locator("#projects h3");
-  const details = page.locator("#projects dialog article");
-  await expect(details).toHaveCount(projects.length);
-  for (const [i, project] of projects.entries()) {
-    await expect(cards.filter({ hasText: project.name })).toHaveCount(2);
-    await expect(details.nth(i)).toContainText(project.name);
-    await expect(details.nth(i)).toContainText(project.description);
   }
 
   const entries = page.locator("#experience ol > li");
@@ -79,6 +70,99 @@ test("shows every skill, project, role, award and contribution", async ({
   }
 });
 
+test("lists the 18 projects, six of them first", async ({ page }) => {
+  // The list as it was asked for, so a slip in the data can't hide itself.
+  const asked = [
+    ["Beetloop", "Procurement & Enterprise Management"],
+    ["Mirador AI", "AI Video Analytics"],
+    ["Twilio AI", "AI Voice Calling"],
+    ["TraqOps", "CMRL & BMRL Operations Monitoring"],
+    ["PLATO", "Enterprise Components & Integrations"],
+    ["TOSS", "Croma Business Workflows"],
+    ["Cogent AI", "AI Application Development"],
+    ["Healthcare Applications", "Healthcare Dashboards & Integrations"],
+    ["TalentFlow AI", "AI Resume Analysis & Scoring"],
+    ["AI Attendance & PPE Detection", "Face Recognition & PPE Monitoring"],
+    ["Studyplaze", "CBSE Educational Learning Platform"],
+    ["VidAI", "Video Management & Cloud Infrastructure"],
+    ["AWS / Azure Cloud Infrastructure", "Cloud & DevOps"],
+    ["Vigilon", "Employee Activity & Operations Tracking"],
+    ["Dass Portfolio", "Developer Portfolio"],
+    ["Tamil MakeOver Studio", "Web Application"],
+    ["EntitleGuard", "Builder Frontend Application"],
+    ["ANPR", "Automatic Number Plate Recognition"],
+  ];
+  expect(projects.map(({ name, kind }) => [name, kind])).toEqual(asked);
+
+  const cards = page.locator("#projects > ul > li");
+  await expect(cards.locator("h3")).toHaveText([
+    "Beetloop",
+    "TalentFlow AI",
+    "AI Attendance & PPE Detection",
+    "Studyplaze",
+    "ANPR",
+    "Vigilon",
+  ]);
+  expect(featured).toHaveLength(6);
+
+  await page.getByRole("button", { name: /View all \d+ projects/ }).click();
+  await expect(cards).toHaveCount(asked.length);
+  for (const [name, kind] of asked) {
+    const card = cards.filter({
+      has: page.getByRole("heading", { name, exact: true }),
+    });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText(kind);
+  }
+
+  // Every picture is a different one.
+  const pictures = await cards
+    .locator("img")
+    .evaluateAll((all) => all.map((img) => (img as HTMLImageElement).alt));
+  expect(new Set(pictures).size).toBe(asked.length);
+});
+
+test("every project has its details", async ({ page }) => {
+  const details = page.locator("#projects dialog article");
+  await expect(details).toHaveCount(projects.length);
+  for (const project of projects) {
+    const article = details.filter({
+      has: page.locator(`#project-${project.id}`),
+    });
+    for (const text of [
+      project.name,
+      project.kind,
+      project.description,
+      ...project.tech,
+      ...("highlights" in project ? project.highlights : []),
+    ]) {
+      await expect(article).toContainText(text);
+    }
+  }
+});
+
+test("the three jobs carry the right titles, and Encipher is otherwise unchanged", async ({
+  page,
+}) => {
+  const jobs = page.locator("#experience ol > li");
+  await expect(jobs.locator("h3")).toHaveText([
+    "Senior Software Engineer",
+    "Software Engineer",
+    "Software Engineer",
+  ]);
+  for (const text of [
+    "ENCIPHER HEALTH Inc.",
+    "Mar 2024 – Apr 2025",
+    "India",
+    "Developed responsive healthcare application interfaces using React.js, JavaScript, and TypeScript.",
+    "Created reusable components, dashboards, multi-step forms, and interactive data visualizations.",
+    "Integrated REST APIs and implemented state management, form validation, and authentication workflows.",
+    "Collaborated with backend developers, QA teams, and designers to deliver application features.",
+  ]) {
+    await expect(jobs.nth(1)).toContainText(text);
+  }
+});
+
 test("carries nothing over from the sample design or the old resume", async ({
   page,
 }) => {
@@ -87,7 +171,6 @@ test("carries nothing over from the sample design or the old resume", async ({
     "HalvexZ",
     "Thodarbu",
     "Drone",
-    "OpenCV",
     "15+",
     "100%",
     "100+",

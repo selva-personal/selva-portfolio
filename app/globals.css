@@ -167,6 +167,31 @@
   }
 }
 
+/* WhatsApp's green, dark enough for white text, with its bright edge. */
+@utility button-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 1.5px solid #25d366;
+  border-radius: 999px;
+  background: #0b7a3e;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 0.5rem 1.75rem -0.75rem #25d366;
+  transition:
+    background-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+
+  &:hover {
+    background: #096633;
+    box-shadow: 0 0.5rem 2rem -0.375rem #25d366;
+  }
+}
+
 /* Arrows inside a hovered button or link lean the way they point. */
 @utility lean {
   transition: translate 0.3s var(--ease-out);
@@ -218,6 +243,52 @@
     border: 0.375rem solid #a56bff;
     background: #fff;
   }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tile);
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+
+  &:hover {
+    border-color: var(--violet);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: #7a3bff;
+    background: #4412bd;
+    box-shadow: 0 0 1.5rem -0.375rem #7a3bff;
+  }
+
+  @media (forced-colors: active) {
+    &[aria-pressed="true"] {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Cards that were just asked for arrive one after the other. */
+@utility arrive {
+  animation: settle 0.5s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 11) * 35ms);
+}
+
+/* Stands in for a picture that is still loading. */
+@utility skeleton {
+  background: linear-gradient(100deg, #12143a 35%, #2a2470 50%, #12143a 65%)
+    100% 0 / 250% 100%;
+  animation: shimmer 1.4s linear infinite;
 }
 
 /* Modal sheets: full screen on phones, a lit panel on anything wider. */
@@ -310,6 +381,12 @@
   from {
     opacity: 0.25;
     translate: 0 3rem;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -50% 0;
   }
 }
 

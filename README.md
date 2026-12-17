@@ -2,7 +2,7 @@
 
 Single-page portfolio for Selvakumar, Senior Software Engineer in Chennai. Built with Next.js 15, React 19, TypeScript and Tailwind CSS 4.
 
-Dark navy with violet and blue light: a portrait hero, About and Skills side by side, project cards, experience, and a contact banner. There is no WebGL and no animation library.
+Dark navy with violet and blue light: a portrait hero, About and Skills side by side, featured projects with filters, experience, and a contact banner with WhatsApp. There is no WebGL and no animation library.
 
 ## Run it
 
@@ -15,11 +15,24 @@ Open http://localhost:3000.
 
 ## Change the content
 
-1. Edit `data/resume.ts`. All jobs, projects, skills, education and awards are there, and the hero's statistics are counted from it.
+1. Edit `data/resume.ts`. All jobs, skills, education, awards and contact details are there. Projects are in `data/projects.ts`. The hero's statistics are counted from these two files.
 2. Replace `public/resume/Selvakumar-S-Resume.pdf` with the new PDF, keeping the file name.
 3. If the main stack or job title changes, also edit the sentences in `components/hero/Hero.tsx`, `components/About.tsx`, `components/SiteFooter.tsx` and the description in `app/layout.tsx`.
 
-Keep the two in step: the PDF is the source of truth, and the site shouldn't claim anything it doesn't.
+Keep the two in step: for jobs and skills the PDF is the source of truth, and the site shouldn't claim anything it doesn't.
+
+### Projects
+
+Add an entry to `projects` in `data/projects.ts`, put its picture in `assets/`, and add the picture with its alt text to `components/projects/art.ts`. The counts, filters, details dialog and structured data follow from the entry.
+
+- `featured` in the same file picks the six shown first. The first two get the large cards.
+- `categories` on an entry decides which filters show it.
+- Only add technologies, results and links that are real. A project without `links` simply shows none.
+- Also add it to the list in `tests/content.spec.ts`, which holds the requested projects and the six featured ones on purpose.
+
+### WhatsApp
+
+The number, link and first message are in `profile.whatsapp` in `data/resume.ts`. They feed the floating button, the contact banner and the contact dialog.
 
 ### Pictures
 
@@ -27,7 +40,7 @@ Keep the two in step: the PDF is the source of truth, and the site shouldn't cla
 | --- | --- |
 | Hero portrait | `assets/portrait.webp`: transparent background, cut off at the waist. A photo with another shape also needs new `left` and `width` values in `.portrait`, in `components/hero/hero.module.css` |
 | Photo in the contact banner | `assets/leaning.webp`: transparent background, shown on wide screens |
-| A project's picture | `assets/<project>.webp`. If it is a real screenshot, add the project's id to `screenshots` in `components/Projects.tsx` |
+| A project's picture | `assets/<project>.webp`. If it is a real screenshot, add the project's id to `screenshots` in `components/projects/art.ts` |
 | Share image | `app/opengraph-image.jpg` (1200 x 630, under 300 KB) and its `.alt.txt` |
 
 Both portraits are real photographs. The background is cut away and the hoodie has a little violet light on its edges; face, skin and hair are as photographed. The project pictures are 3D illustrations, not screenshots, and the project dialog says so.
@@ -40,9 +53,11 @@ Add a line to `socials` in `components/SocialLinks.tsx`. It appears in the hero,
 
 | Path | What it holds |
 | --- | --- |
-| `data/resume.ts` | Jobs, projects, skills, education, awards and contact details |
+| `data/resume.ts` | Jobs, skills, education, awards and contact details |
+| `data/projects.ts` | The 18 projects, their categories, and which six are featured |
 | `components/hero/` | The hero: copy, portrait, ring, panel and pointer light |
-| `components/` | One file per section, plus the contact and project dialogs |
+| `components/projects/` | Project cards, filters, pictures and the details dialog |
+| `components/` | One file per section, plus the contact dialog and the WhatsApp button |
 | `assets/` | Photographs, 3D illustrations and gems |
 | `public/icons/` | Skill icons from Devicon (MIT, see `LICENSE.txt` there) |
 | `app/globals.css` | Colour and type tokens, panels and buttons |
@@ -64,7 +79,7 @@ npm test
 | --- | --- |
 | Title, description, canonical link, Open Graph | `app/layout.tsx` |
 | `sitemap.xml` and `robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
-| Structured data (person, profile page, projects) | `lib/structured-data.ts`, built from `data/resume.ts` |
+| Structured data (person, profile page, projects) | `lib/structured-data.ts`, built from the files in `data/` |
 | The site's address | `lib/site.ts` |
 
 `tests/seo.spec.ts` checks all of it.

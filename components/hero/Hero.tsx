@@ -4,7 +4,8 @@ import gemA from "@/assets/gem-a.webp";
 import gemB from "@/assets/gem-b.webp";
 import gemC from "@/assets/gem-c.webp";
 import portrait from "@/assets/portrait.webp";
-import { awards, profile, projects } from "@/data/resume";
+import { projects } from "@/data/projects";
+import { awards, profile } from "@/data/resume";
 import { ContactButton } from "../ContactButton";
 import { SocialLinks } from "../SocialLinks";
 import { HeroFrame } from "./HeroFrame";
@@ -48,7 +49,8 @@ export function Hero() {
               {profile.experience} of experience with React.js, Next.js and
               TypeScript, backed by Java, Spring Boot and Node.js.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3 max-sm:*:flex-1 max-sm:*:whitespace-nowrap max-sm:*:px-3 sm:gap-3.5">
+            {/* Narrower on small phones, beside the floating WhatsApp button. */}
+            <div className="mt-7 flex flex-wrap gap-3 max-[24rem]:pr-15 max-sm:*:flex-1 max-sm:*:whitespace-nowrap max-sm:*:px-3 sm:gap-3.5">
               <a href="#projects" className="button-solid">
                 View my projects
                 <ArrowRight size={19} aria-hidden="true" className="lean" />

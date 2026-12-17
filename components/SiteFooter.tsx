@@ -4,6 +4,7 @@ import leaning from "@/assets/leaning.webp";
 import { profile } from "@/data/resume";
 import { ContactButton } from "./ContactButton";
 import { socials } from "./SocialLinks";
+import { WhatsAppLink } from "./whatsapp";
 
 /** The contact banner and the footer share one sweep of light. */
 export function SiteFooter() {
@@ -42,40 +43,52 @@ export function SiteFooter() {
               </h2>
               <p className="mt-0.5 max-w-[52ch] text-[#cfd0ea]">
                 I&rsquo;m open to {profile.openTo[0]} and {profile.openTo[1]}{" "}
-                roles, preferably in {profile.location}.
+                roles, preferably in {profile.location}. Have a project in
+                mind? Message me on WhatsApp at{" "}
+                <span className="whitespace-nowrap">
+                  {profile.whatsapp.display}
+                </span>
+                .
               </p>
             </div>
           </div>
-          <ContactButton className="button-solid shrink-0 max-md:w-full">
-            Say hello
-            <ArrowRight size={19} aria-hidden="true" className="lean" />
-          </ContactButton>
+          <div className="flex shrink-0 flex-col gap-3 max-md:w-full min-[100rem]:flex-row">
+            <WhatsAppLink>Let&rsquo;s Discuss Your Project</WhatsAppLink>
+            <ContactButton className="button-line">
+              Say hello
+              <ArrowRight size={19} aria-hidden="true" className="lean" />
+            </ContactButton>
+          </div>
         </div>
       </section>
 
-      <footer className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4">
-        <p className="[text-shadow:0_0_0.5rem_#03020f]">
-          &copy; {new Date().getFullYear()} {profile.name}
-        </p>
-        <ul className="flex flex-wrap gap-x-7">
-          {socials.map(({ label, href }) => {
-            const external = href.startsWith("http");
-            return (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(external && { target: "_blank", rel: "noreferrer" })}
-                  className="flex min-h-11 items-center hover:text-[#d9b8ff]"
-                >
-                  {label}
-                  {external && (
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  )}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+      {/* The space below and at the right is for the WhatsApp button and the
+          badge Netlify adds, so neither covers a link. */}
+      <footer className="shell pb-18 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 pr-16">
+          <p className="[text-shadow:0_0_0.5rem_#03020f]">
+            &copy; {new Date().getFullYear()} {profile.name}
+          </p>
+          <ul className="flex flex-wrap gap-x-7">
+            {socials.map(({ label, href }) => {
+              const external = href.startsWith("http");
+              return (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external && { target: "_blank", rel: "noreferrer" })}
+                    className="flex min-h-11 items-center hover:text-[#d9b8ff]"
+                  >
+                    {label}
+                    {external && (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </footer>
     </div>
   );
