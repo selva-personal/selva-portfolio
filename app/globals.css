@@ -401,11 +401,9 @@
   *,
   *::before,
   *::after {
-    animation-delay: 0s !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    /* Not a tiny duration: on every element that would make inherited values
-       trickle down the tree one level per frame. */
+    /* Off, not shortened to almost nothing: that still shows the first frame, and
+       makes inherited values trickle down the tree one level per frame. */
+    animation: none !important;
     transition: none !important;
   }
 }

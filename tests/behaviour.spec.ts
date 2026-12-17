@@ -308,6 +308,7 @@ test.describe("WhatsApp", () => {
     context,
   }) => {
     await page.goto("/");
+    const address = page.url();
     const link = page
       .getByRole("complementary", { name: "WhatsApp" })
       .getByRole("link", { name: /Chat on WhatsApp/ });
@@ -325,7 +326,7 @@ test.describe("WhatsApp", () => {
     await link.click();
     const chat = await opened;
     await chat.waitForURL(/wa\.me\/918248941687/);
-    expect(new URL(page.url()).hostname).toBe("localhost");
+    expect(page.url()).toBe(address);
   });
 
   test("the contact section and the contact dialog offer it too", async ({ page }) => {
